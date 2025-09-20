@@ -1,0 +1,29 @@
+def file_read_write():
+    try:
+        # Ask user for the input filename
+        input_file = input("Enter the name of the file to read: ")
+
+        # Open and read file
+        with open(input_file, "r") as f:
+            content = f.read()
+
+        # Modify the content (example: make all text uppercase)
+        modified_content = content.upper()
+
+        # Write to a new file
+        output_file = "modified_" + input_file
+        with open(output_file, "w") as f:
+            f.write(modified_content)
+
+        print(f"File has been read from '{input_file}' and written to '{output_file}' successfully!")
+
+    except FileNotFoundError:
+        print("❌ Error: The file you entered does not exist.")
+    except PermissionError:
+        print("❌ Error: You don’t have permission to read this file.")
+    except Exception as e:
+        print(f"❌ An unexpected error occurred: {e}")
+
+
+if __name__ == "__main__":
+    file_read_write()
